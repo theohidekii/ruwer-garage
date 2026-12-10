@@ -1,0 +1,38 @@
+/* ===== ATENDENTE: ícone flutuante + painel de conversa ===== */
+.atend-btn{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 14px;border-radius:999px;border:1px solid rgba(255,249,243,.45);background:rgba(7,3,3,.92);color:var(--white);font:500 13px/16px 'IBM Plex Mono',monospace;letter-spacing:.75px;text-transform:uppercase;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background-color .25s,color .25s,border-color .25s}
+.atend-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.atend-btn:hover,.atend-btn:focus-visible{background:var(--white);color:var(--black);border-color:var(--white)}
+.atend-btn[aria-expanded="true"]{background:var(--white);color:var(--black);border-color:var(--white)}
+
+.atend{position:fixed;right:20px;bottom:80px;z-index:61;width:min(380px,calc(100vw - 40px));height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--black);border:1px solid var(--sd);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px -20px rgba(0,0,0,.8)}
+.atend[hidden]{display:none}
+.atend-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--sd)}
+.atend-h b{display:block;font:500 15px/20px 'Archivo',sans-serif;color:var(--white)}
+.atend-h small{display:block;margin-top:4px;font-size:12px;line-height:16px;color:var(--w70)}
+.atend-x{width:32px;height:32px;flex:none;border-radius:50%;border:1px solid rgba(255,249,243,.3);background:transparent;color:var(--white);font-size:18px;line-height:1;cursor:pointer}
+.atend-x:hover,.atend-x:focus-visible{background:var(--white);color:var(--black)}
+
+.atend-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:10px}
+.atend-m{max-width:85%;padding:10px 14px;border-radius:12px;font-size:14px;line-height:21px;color:var(--white);background:#150b0b;border:1px solid var(--sd);white-space:pre-line}
+.atend-m.me{align-self:flex-end;background:rgba(255,249,243,.08)}
+.atend-m.sys{color:var(--w70);font-style:italic}
+.atend-m.err{border-color:rgba(219,48,25,.6)}
+.atend-act{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start}
+.atend-act .btn{min-height:36px;font-size:12px}
+
+.atend-sug{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.atend-chip{min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--sd);background:transparent;color:var(--w70);font:400 12px/16px 'Inter',sans-serif;cursor:pointer;transition:color .2s,border-color .2s}
+.atend-chip:hover,.atend-chip:focus-visible{color:var(--white);border-color:rgba(255,249,243,.5)}
+.atend-sug[hidden]{display:none}
+
+.atend-f{display:flex;gap:8px;padding:12px;border-top:1px solid var(--sd)}
+.atend-f input{flex:1;min-width:0;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--sd);background:#0d0707;color:var(--white);font:400 14px/20px 'Inter',sans-serif}
+.atend-f input::placeholder{color:var(--w70)}
+.atend-f input:focus{outline:none;border-color:rgba(255,249,243,.5)}
+.atend-f .btn{min-height:44px;padding:0 16px}
+.atend-f .btn:disabled,.atend-f input:disabled{opacity:.5;cursor:default}
+
+@media (max-width:520px){
+  .atend{right:12px;bottom:76px;width:calc(100vw - 24px);height:min(70vh,560px)}
+  .atend-btn{right:12px;bottom:12px;min-height:44px}
+}

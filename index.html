@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/css/why-cta-footer.css">
 <link rel="stylesheet" href="/css/lightbox.css">
 <link rel="stylesheet" href="/css/world3d.css">
-<link rel="stylesheet" href="/css/ia.css">
+<link rel="stylesheet" href="/css/atendente.css">
 <link rel="stylesheet" href="/css/responsive.css">
 </head>
 <body>
@@ -39,7 +39,7 @@
     <nav class="links" aria-label="Principal">
       <div class="dd"><button class="pill" type="button" aria-haspopup="true">Serviços <svg viewBox="0 0 12 12"><path d="M2.5 4.5l3.5 3.5 3.5-3.5"/></svg></button>
         <div class="dd-menu"><div class="dd-box"><a href="#servicos">Diagnóstico computadorizado</a><a href="#servicos">Software de motor</a><a href="#servicos">Estética premium</a><a href="#servicos">Mecânica de precisão</a><a href="#servicos">Revisão preventiva</a></div></div></div>
-      <a class="pill" href="#estrutura">Estrutura</a><a class="pill" href="#diagnostico-ia">Diagnóstico IA</a><a class="pill" href="#sobre">Sobre</a><a class="pill" href="#processo">Como funciona</a><a class="pill" href="#contato">Contato</a>
+      <a class="pill" href="#estrutura">Estrutura</a><a class="pill" href="#sobre">Sobre</a><a class="pill" href="#processo">Como funciona</a><a class="pill" href="#contato">Contato</a>
     </nav>
     <div class="nav-right"><a class="ig" href="https://www.instagram.com/ruwer.garage/" target="_blank" rel="noopener" aria-label="Instagram da Ruwer Garage (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></a><a class="btn nav-cta" href="#contato">Agendar avaliação</a></div>
   </div></header>
@@ -57,7 +57,7 @@
             <a class="btn red lgb" href="#contato">Agendar avaliação</a>
           </div>
         </div>
-        <p class="hero-r">A Ruwer Garage é um complexo automotivo em Vicente Pires, Brasília, onde diagnóstico eletrônico, engenharia de software de motor, mecânica e estética trabalham sobre o mesmo carro. Você recebe laudo com fotos antes de aprovar qualquer serviço.<br><a class="btn" href="#diagnostico-ia">Pré-diagnóstico com IA</a></p>
+        <p class="hero-r">A Ruwer Garage é um complexo automotivo em Vicente Pires, Brasília, onde diagnóstico eletrônico, engenharia de software de motor, mecânica e estética trabalham sobre o mesmo carro. Você recebe laudo com fotos antes de aprovar qualquer serviço.<br><a class="btn" href="#" data-atend>Falar com o atendente</a></p>
       </div>
     </section>
 
@@ -89,44 +89,9 @@
           <article class="scard"><img src="/assets/img/res-f30.webp" alt="BMW 320i F30 branca sobre o dinamômetro, com o capô aberto" style="object-position:45% 50%" loading="lazy"><div class="scap"><h3>Engenharia de software de motor</h3><p>Calibração sobre dados do seu carro, com backup do arquivo original e validação em uso real.</p></div></article>
           <article class="scard"><img src="/assets/img/hero-bmw.webp" alt="BMW cinza com adesivagem Ruwer Motorsport e rodas esportivas" style="object-position:40% 50%" loading="lazy"><div class="scap"><h3>Estética automotiva premium</h3><p>Pintura e interior tratados com produtos profissionais sob iluminação de inspeção.</p></div></article>
           <article class="scard"><img src="/assets/img/dono.jpg" alt="Mecânico da Ruwer conferindo uma peça ao lado do capô aberto" style="object-position:50% 40%" loading="lazy"><div class="scap"><h3>Mecânica de precisão</h3><p>Freios, suspensão, direção, motor e transmissão com procedimento técnico e torque especificado.</p></div></article>
-          <article class="scard"><img src="/assets/img/revisao-preventiva.webp" alt="Mecânico da Ruwer Garage revisando os freios de um SUV preto" style="object-position:60% 50%" loading="lazy"><div class="scap"><h3>Revisão e manutenção preventiva</h3><p>Checklist por quilometragem com fotos e recomendações em ordem de urgência.</p></div></article>
+          <article class="scard"><img src="/assets/img/engine.webp" alt="Mãos de mecânico trabalhando no cofre do motor" style="object-position:72% 50%" loading="lazy"><div class="scap"><h3>Revisão e manutenção preventiva</h3><p>Checklist por quilometragem com fotos e recomendações em ordem de urgência.</p></div></article>
         </div>
         <div class="arrows"><button class="ar" id="svPrev" type="button" aria-label="Serviços anteriores"><svg viewBox="0 0 16 16"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button><button class="ar" id="svNext" type="button" aria-label="Próximos serviços"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
-      </div>
-    </section>
-
-    <!-- ============ DIAGNÓSTICO IA ============ -->
-    <section class="sec reds" id="diagnostico-ia">
-      <div class="wrap">
-        <div class="ia-grid">
-          <div class="ia-head">
-            <span class="chip-l">Pré-diagnóstico inteligente</span>
-            <h2 style="font-size:clamp(2rem,4vw,48px);line-height:1.08;margin-top:16px;max-width:14ch">Descreva o sintoma. O Chefe de Oficina analisa.</h2>
-            <p class="lead">Conte o que o carro está fazendo. O assistente virtual da Ruwer Garage cruza o seu relato com a nossa base de engenharia e devolve um pré-diagnóstico, para você chegar à avaliação com direção e sem susto.</p>
-            <p class="ia-note">O pré-diagnóstico orienta a conversa. A confirmação é sempre física, com instrumento, feita pela equipe técnica.</p>
-            <div class="ia-sugg" role="group" aria-label="Exemplos de sintomas">
-              <button class="sg" type="button" data-t="Ouço um estalo metálico quando viro o volante">Estalo ao virar o volante</button>
-              <button class="sg" type="button" data-t="A luz da injeção acendeu no painel">Luz de injeção acesa</button>
-              <button class="sg" type="button" data-t="O freio está chiando quando eu piso">Freio chiando</button>
-              <button class="sg" type="button" data-t="O carro está perdendo força ao acelerar">Perda de força</button>
-              <button class="sg" type="button" data-t="O volante vibra em velocidade alta">Vibração em velocidade</button>
-            </div>
-          </div>
-          <div class="ia-panel lg" id="iaPanel" aria-label="Chat de pré-diagnóstico com o Chefe de Oficina">
-            <div class="ia-top"><span class="led" aria-hidden="true"></span><div><strong>Chefe de Oficina</strong><small>Assistente virtual da Ruwer Garage</small></div></div>
-            <div class="ia-tele" aria-label="Telemetria da conversa">
-              <div><small>Sintomas</small><b id="tSint">0</b></div>
-              <div><small>Sistema em análise</small><b id="tSist">Aguardando</b></div>
-              <div><small>Urgência</small><b id="tUrg" data-l="0">Aguardando</b></div>
-            </div>
-            <div class="ia-bar" id="iaBar" aria-hidden="true"><i></i></div>
-            <div class="ia-log" id="iaLog" role="log" aria-live="polite" aria-busy="false"></div>
-            <form class="ia-form" id="iaForm" autocomplete="off">
-              <input id="iaIn" type="text" placeholder="Descreva o que o carro está fazendo" aria-label="Descreva o sintoma do seu carro" maxlength="400">
-              <button class="btn red" id="iaSend" type="submit">Enviar</button>
-            </form>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -228,6 +193,29 @@
   </footer>
 </div>
 
+<!-- ===================== ATENDENTE (widget flutuante) ===================== -->
+<button class="atend-btn" id="atendBtn" type="button" aria-controls="atend" aria-expanded="false" aria-label="Falar com o atendente da Ruwer Garage">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2-7 2"/></svg>
+  <span>Atendente</span>
+</button>
+<section class="atend" id="atend" role="dialog" aria-label="Atendente da Ruwer Garage" hidden>
+  <header class="atend-h">
+    <div><b>Atendente Ruwer Garage</b><small>Tiramos dúvidas sobre a oficina e a gravidade do seu caso</small></div>
+    <button class="atend-x" id="atendX" type="button" aria-label="Fechar atendente">×</button>
+  </header>
+  <div class="atend-log" id="atendLog" role="log" aria-live="polite"></div>
+  <div class="atend-sug" id="atendSug">
+    <button type="button" class="atend-chip">Quais são as etapas?</button>
+    <button type="button" class="atend-chip">Onde fica a oficina?</button>
+    <button type="button" class="atend-chip">Como funciona a garantia?</button>
+    <button type="button" class="atend-chip">Meu carro está fazendo barulho</button>
+  </div>
+  <form class="atend-f" id="atendForm" autocomplete="off">
+    <input id="atendIn" type="text" maxlength="500" placeholder="Digite sua mensagem" aria-label="Sua mensagem" required>
+    <button class="btn light" type="submit">Enviar</button>
+  </form>
+</section>
+
 <!-- ===================== LIGHTBOX ===================== -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galeria de fotos">
   <button class="lb-x" id="lbx" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -244,8 +232,7 @@
 <script src="/js/config.js"></script>
 <script src="/js/ui.js"></script>
 <script src="/js/gallery.js"></script>
-<script src="/js/chefe-engine.js"></script>
-<script src="/js/chefe-ui.js"></script>
 <script src="/js/services-form.js"></script>
+<script src="/js/atendente.js"></script>
 </body>
 </html>
