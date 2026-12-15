@@ -70,6 +70,10 @@ footer .fl:hover{color:var(--red)}
 .proof-note{font-size:13px;line-height:20px;color:var(--w70)}
 @media (max-width:520px){.proof{grid-template-columns:1fr}}
 
+/* crédito "Feito por SKALE" na barra inferior do rodapé */
+.legal .feito{display:inline-flex;align-items:center;gap:8px}
+.legal .feito img{height:22px;width:auto;display:block}
+
 /* mobile: a marca grande do rodapé não pode ser cortada pela tela */
 @media (max-width:520px){
   .bigmark{gap:10px;max-width:100%;overflow:hidden}
