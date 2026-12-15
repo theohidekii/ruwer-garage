@@ -69,3 +69,10 @@ footer .fl:hover{color:var(--red)}
 .pr span{font:400 12px/18px 'Inter',sans-serif;color:var(--w70)}
 .proof-note{font-size:13px;line-height:20px;color:var(--w70)}
 @media (max-width:520px){.proof{grid-template-columns:1fr}}
+
+/* mobile: a marca grande do rodapé não pode ser cortada pela tela */
+@media (max-width:520px){
+  .bigmark{gap:10px;max-width:100%;overflow:hidden}
+  .bigmark img{height:72px;flex:none}
+  .bigmark span{font-size:clamp(44px,15vw,72px);white-space:nowrap;min-width:0}
+}
