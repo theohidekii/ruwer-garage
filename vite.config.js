@@ -36,7 +36,7 @@ function atendenteApiDev(env) {
       const phpBin = env.PHP_BIN || 'php'
       const args = []
       if (env.PHP_CAINFO) args.push('-d', `curl.cainfo=${env.PHP_CAINFO}`)
-      args.push('-S', `127.0.0.1:${PORT}`, path.resolve(server.config.root, 'api/atendente.php'))
+      args.push('-S', `127.0.0.1:${PORT}`, path.resolve(server.config.root, 'public/api/atendente.php'))
       const php = spawn(phpBin, args, {
         env: { ...process.env, ...env },
         stdio: ['ignore', 'ignore', 'pipe']
