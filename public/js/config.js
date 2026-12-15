@@ -6,7 +6,7 @@ window.RUWER = (function () {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* WhatsApp: TROQUE O NÚMERO (DDI 55 + DDD + número) */
-  const NUM = '5561999952040';
+  const NUM = '5561999553368';
   const MSG_PADRAO = 'Olá! Vim pelo site da Ruwer Garage e quero agendar uma avaliação.';
   const WA = 'https://api.whatsapp.com/send?phone=' + NUM + '&text=' + encodeURIComponent(MSG_PADRAO);
   const waLink = t => 'https://api.whatsapp.com/send?phone=' + NUM + '&text=' + encodeURIComponent(t);

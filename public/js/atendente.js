@@ -4,7 +4,7 @@
    ========================================================== */
 (function () {
 const { $, waLink } = RUWER;
-const LLM = { endpoint: '/api/atendente' };      // troque se o seu backend estiver em outro endereço
+const LLM = { endpoint: '/api/atendente.php' };      // troque se o seu backend estiver em outro endereço
 const hist = [];                                   // [{role:'user'|'assistant', content}]
 let busy = false;
 

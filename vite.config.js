@@ -21,30 +21,48 @@ function liveReloadPublic() {
   }
 }
 
-// Em dev local o Vite não executa funções serverless. Esta rota simula /api/atendente
-// usando o mesmo handler de api/atendente.js e as variáveis do arquivo .env.
+// Em dev local o Vite não executa PHP. Esta rota sobe um servidor PHP embutido
+// (php -S) com api/atendente.php, o MESMO arquivo que vai para a Hostinger, e
+// encaminha as requisições para ele. A chave vem do .env (GEMINI_API_KEY).
+// Opcional no .env: PHP_BIN (caminho do php.exe) e PHP_CAINFO (certificados SSL).
+import { spawn } from 'node:child_process'
+import http from 'node:http'
+
 function atendenteApiDev(env) {
+  const PORT = 8787
   return {
     name: 'atendente-api-dev',
     configureServer(server) {
-      Object.assign(process.env, env)
-      server.middlewares.use('/api/atendente', async (req, res) => {
-        // Monta req.body e um res compatível com o handler (status().json()).
-        let raw = ''
-        for await (const chunk of req) raw += chunk
-        try { req.body = raw ? JSON.parse(raw) : {} } catch { req.body = {} }
-        res.status = code => { res.statusCode = code; return res }
-        res.json = data => {
+      const phpBin = env.PHP_BIN || 'php'
+      const args = []
+      if (env.PHP_CAINFO) args.push('-d', `curl.cainfo=${env.PHP_CAINFO}`)
+      args.push('-S', `127.0.0.1:${PORT}`, path.resolve(server.config.root, 'api/atendente.php'))
+      const php = spawn(phpBin, args, {
+        env: { ...process.env, ...env },
+        stdio: ['ignore', 'ignore', 'pipe']
+      })
+      php.stderr.on('data', d => {
+        const t = String(d)
+        if (/error|fatal|failed/i.test(t)) console.error('[atendente php]', t.trim())
+      })
+      php.on('error', () => console.error('[atendente] PHP não encontrado. Defina PHP_BIN no .env.'))
+      server.httpServer?.on('close', () => php.kill())
+      process.on('exit', () => php.kill())
+
+      server.middlewares.use('/api/atendente.php', (req, res) => {
+        const proxy = http.request({
+          host: '127.0.0.1', port: PORT, path: '/', method: req.method, headers: req.headers
+        }, up => {
+          res.statusCode = up.statusCode
+          for (const [k, v] of Object.entries(up.headers)) res.setHeader(k, v)
+          up.pipe(res)
+        })
+        proxy.on('error', () => {
+          res.statusCode = 502
           res.setHeader('Content-Type', 'application/json; charset=utf-8')
-          res.end(JSON.stringify(data))
-        }
-        try {
-          const mod = await server.ssrLoadModule('/api/atendente.js')
-          await mod.default(req, res)
-        } catch (e) {
-          res.statusCode = 500
-          res.end(JSON.stringify({ error: 'dev' }))
-        }
+          res.end(JSON.stringify({ error: 'php-dev' }))
+        })
+        req.pipe(proxy)
       })
     }
   }
