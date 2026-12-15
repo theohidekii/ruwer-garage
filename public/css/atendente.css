@@ -1,10 +1,10 @@
 /* ===== ATENDENTE: ícone flutuante + painel de conversa ===== */
-.atend-btn{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 14px;border-radius:999px;border:1px solid rgba(255,249,243,.45);background:rgba(7,3,3,.92);color:var(--white);font:500 13px/16px 'IBM Plex Mono',monospace;letter-spacing:.75px;text-transform:uppercase;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background-color .25s,color .25s,border-color .25s}
+.atend-btn{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border-radius:50%;border:1px solid rgba(255,249,243,.45);background:rgba(7,3,3,.92);color:var(--white);cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background-color .25s,color .25s,border-color .25s}
 .atend-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .atend-btn:hover,.atend-btn:focus-visible{background:var(--white);color:var(--black);border-color:var(--white)}
 .atend-btn[aria-expanded="true"]{background:var(--white);color:var(--black);border-color:var(--white)}
 
-.atend{position:fixed;right:20px;bottom:80px;z-index:61;width:min(380px,calc(100vw - 40px));height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--black);border:1px solid var(--sd);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px -20px rgba(0,0,0,.8)}
+.atend{position:fixed;right:20px;bottom:88px;z-index:61;width:min(380px,calc(100vw - 40px));height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--black);border:1px solid var(--sd);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px -20px rgba(0,0,0,.8)}
 .atend[hidden]{display:none}
 .atend-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--sd)}
 .atend-h b{display:block;font:500 15px/20px 'Archivo',sans-serif;color:var(--white)}

@@ -100,5 +100,5 @@ form.addEventListener('submit', e => {
 });
 sug.querySelectorAll('.atend-chip').forEach(c => c.addEventListener('click', () => ask(c.textContent)));
 
-addMsg('assistant', 'Olá! Sou o atendente virtual da Ruwer Garage. Posso tirar dúvidas sobre a oficina, as etapas do atendimento e dizer a gravidade do seu caso. Não damos diagnóstico pelo chat: a causa só é confirmada com medição na oficina.');
+addMsg('assistant', 'Sou o atendente virtual da Ruwer Garage, como posso te ajudar hoje?');
 })();
