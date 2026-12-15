@@ -12,7 +12,11 @@
 .atend-x{width:32px;height:32px;flex:none;border-radius:50%;border:1px solid rgba(255,249,243,.3);background:transparent;color:var(--white);font-size:18px;line-height:1;cursor:pointer}
 .atend-x:hover,.atend-x:focus-visible{background:var(--white);color:var(--black)}
 
-.atend-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:10px}
+.atend-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:#2a1515 #070303}
+.atend-log::-webkit-scrollbar{width:8px}
+.atend-log::-webkit-scrollbar-track{background:#070303}
+.atend-log::-webkit-scrollbar-thumb{background:#2a1515;border-radius:8px;border:2px solid #070303}
+.atend-log::-webkit-scrollbar-thumb:hover{background:#3d2020}
 .atend-m{max-width:85%;padding:10px 14px;border-radius:12px;font-size:14px;line-height:21px;color:var(--white);background:#150b0b;border:1px solid var(--sd);white-space:pre-line}
 .atend-m.me{align-self:flex-end;background:rgba(255,249,243,.08)}
 .atend-m.sys{color:var(--w70);font-style:italic}
